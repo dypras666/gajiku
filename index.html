@@ -3,18 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gajiku - Aplikasi penggajian dan absensi untuk usaha kecil</title>
-<meta name="description" content="Gajiku: absensi, gaji, bon, tabungan, dan slip gaji PDF dalam satu aplikasi Android. Jalan tanpa internet dan tanpa server. Karyawan absen dari HP sendiri dengan radius lokasi.">
-<meta property="og:title" content="Gajiku - Penggajian dan absensi tanpa server">
-<meta property="og:description" content="Absen, gaji, bon, dan slip PDF dalam satu aplikasi. Tetap jalan tanpa internet.">
-<meta property="og:image" content="img/poster.jpg">
+<title>Gajiku: Aplikasi Slip Gaji &amp; Absensi Karyawan untuk UMKM</title>
+<meta name="description" content="Aplikasi penggajian Android untuk usaha kecil: absensi karyawan dengan radius lokasi, hitung gaji, bon, slip gaji PDF, dan laporan otomatis ke Google Sheets. Jalan offline.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dypras666.github.io/gajiku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gajiku">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://dypras666.github.io/gajiku/">
+<meta property="og:title" content="Gajiku: Aplikasi Slip Gaji &amp; Absensi Karyawan untuk UMKM">
+<meta property="og:description" content="Aplikasi penggajian Android untuk usaha kecil: absensi karyawan dengan radius lokasi, hitung gaji, bon, slip gaji PDF, dan laporan otomatis ke Google Sheets. Jalan offline.">
+<meta property="og:image" content="https://dypras666.github.io/gajiku/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gajiku: Aplikasi Slip Gaji &amp; Absensi Karyawan untuk UMKM">
+<meta name="twitter:description" content="Aplikasi penggajian Android untuk usaha kecil: absensi karyawan dengan radius lokasi, hitung gaji, bon, slip gaji PDF, dan laporan otomatis ke Google Sheets. Jalan offline.">
+<meta name="twitter:image" content="https://dypras666.github.io/gajiku/img/og.jpg">
 <meta name="theme-color" content="#0F766E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
+<link rel="preload" href="font/PlusJakartaSans-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="gaya.css">
+<!-- Isi ID untuk mengaktifkan pelacakan. Kosong = tidak ada skrip pihak ketiga yang dimuat. -->
+<meta name="gajiku-pixel" content="">
+<meta name="gajiku-ga4" content="">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gajiku", "alternateName": "Gajiku: Slip Gaji & Absensi Karyawan", "applicationCategory": "BusinessApplication", "operatingSystem": "Android", "inLanguage": "id", "description": "Aplikasi penggajian Android untuk usaha kecil: absensi karyawan dengan radius lokasi, hitung gaji, bon, slip gaji PDF, dan laporan otomatis ke Google Sheets. Jalan offline.", "url": "https://dypras666.github.io/gajiku/", "image": "https://dypras666.github.io/gajiku/img/og.jpg", "screenshot": ["https://dypras666.github.io/gajiku/img/sheet-absensi.webp", "https://dypras666.github.io/gajiku/img/app-beranda1.webp", "https://dypras666.github.io/gajiku/img/app-rincian.webp"], "softwareVersion": "1.0.0", "downloadUrl": "https://dypras666.github.io/gajiku/unduh/gajiku-arm64.apk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}, "featureList": ["Absensi karyawan dengan radius lokasi", "Hitung gaji otomatis", "Slip gaji PDF", "Bon dan tabungan karyawan", "Izin, sakit, dan cuti", "Jadwal shift", "Laporan ke Google Sheets", "Bekerja tanpa internet"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Data gaji saya disimpan di mana?", "acceptedAnswer": {"@type": "Answer", "text": "Di HP pemilik, dalam database lokal. Tidak ada server Gajiku. Bila Pro dipakai, salinan untuk jalur online dan cadangan berada di spreadsheet pada akun Google Anda sendiri."}}, {"@type": "Question", "name": "Kalau HP pemilik mati atau tidak ada sinyal, karyawan masih bisa absen?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Absen tersimpan di antrean HP karyawan lengkap dengan jam dan lokasinya, lalu masuk ke HP pemilik saat jalur tersedia. Jam absen tidak berubah walau terkirim belakangan."}}, {"@type": "Question", "name": "Apakah karyawan bisa memalsukan absen?", "acceptedAnswer": {"@type": "Answer", "text": "Tiap paket absen ditandatangani dengan kunci dari undangan karyawan itu, dan HP pemilik menolak paket yang tanda tangannya tidak cocok. Radius lokasi diperiksa saat absen. Seperti aplikasi lain, lokasi palsu dari HP yang dimodifikasi tidak bisa dicegah sepenuhnya, jadi absen di luar kebiasaan ditandai untuk ditinjau admin."}}, {"@type": "Question", "name": "Kalau HP pemilik hilang?", "acceptedAnswer": {"@type": "Answer", "text": "Pulihkan dari cadangan: file cadangan, atau alamat web app dan kunci pemulihan bila memakai Google Sheets. Karena itu cadangkan secara rutin."}}, {"@type": "Question", "name": "Apakah ada versi iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Kode aplikasinya dibuat dengan Flutter sehingga bisa dibangun untuk iOS, tetapi saat ini yang tersedia untuk diunduh baru versi Android."}}, {"@type": "Question", "name": "Apakah perhitungan pajak dan BPJS sudah otomatis?", "acceptedAnswer": {"@type": "Answer", "text": "Belum. Potongan seperti BPJS dimasukkan sebagai komponen potongan dengan nominal yang Anda tentukan sendiri. Gajiku ditujukan untuk penggajian sederhana usaha kecil."}}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Simulasi Gajiku: dari absen sampai slip gaji", "description": "Rekaman layar aplikasi Gajiku: menyiapkan usaha, absensi, hitung gaji, slip PDF, dan absen karyawan dari HP sendiri.", "thumbnailUrl": "https://dypras666.github.io/gajiku/img/poster.jpg", "contentUrl": "https://dypras666.github.io/gajiku/media/simulasi-gajiku.mp4", "uploadDate": "2026-12-23", "duration": "PT3M14S"}]</script>
+<script src="lacak.js" defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="./"><i>G</i>Gajiku</a>
   <nav>
+    <a class="hide" href="#demo">Demo</a>
     <a class="hide" href="#fitur">Fitur</a>
     <a class="hide" href="#cara">Cara kerja</a>
     <a class="hide" href="#paket">Gratis dan Pro</a>
@@ -26,19 +47,31 @@
 <div class="hero"><div class="wrap">
   <div>
     <span class="tag">Untuk toko, bengkel, warung, dan usaha kecil</span>
-    <h1>Gaji dan absen karyawan beres dari <em>satu HP</em>.</h1>
-    <p class="lead">Catat absen, hitung gaji, kelola bon dan tabungan, lalu kirim slip gaji PDF. Semua tersimpan di HP Anda dan tetap jalan tanpa internet.</p>
+    <h1>Slip gaji dan absensi karyawan beres dari <em>satu HP</em>.</h1>
+    <p class="lead">Catat absen, hitung gaji, kelola bon dan tabungan, lalu kirim slip gaji PDF. Karyawan absen dari HP-nya, laporannya muncul sendiri di Google Sheets Anda.</p>
     <div class="cta">
       <a class="btn am" href="#unduh">Unduh untuk Android</a>
       <a class="btn gh" href="#video">Tonton simulasi 3 menit</a>
     </div>
     <ul class="pts"><li>Tanpa server, tanpa langganan hosting</li><li>Data di HP pemilik</li><li>Karyawan absen dari HP sendiri</li></ul>
   </div>
-  <div class="phones">
-    <div class="ph"><img src="img/app-beranda1.webp" alt="Layar beranda Gajiku: ringkasan kehadiran hari ini dan pintasan" width="480" height="1077"></div>
-    <div class="ph"><img src="img/app-absen.webp" alt="Layar karyawan dengan tombol Absen masuk" width="480" height="1077"></div>
+  <div class="hv">
+    <div class="bw"><div class="bar"><i></i><i></i><i></i><span>Gajiku - Google Sheets</span></div><img src="img/sheet-absensi.webp" alt="Laporan absensi karyawan di Google Sheets yang diisi otomatis oleh Gajiku" width="1280" height="844" fetchpriority="high"></div>
+    <div class="ph"><img src="img/app-absen.webp" alt="Tombol Absen masuk di HP karyawan" width="480" height="1077"></div>
   </div>
 </div></div>
+
+<section id="demo" class="alt"><div class="wrap">
+  <p class="eyebrow">Hasilnya di spreadsheet</p>
+  <h2>Karyawan absen di HP, laporannya langsung jadi di Google Sheets</h2>
+  <p class="sub">Ini spreadsheet sungguhan yang diisi aplikasi, bukan gambar rekaan. Rekap absensi dan rekap gaji tertulis rapi per baris, siap difilter, dijumlah, atau dibagikan ke akuntan.</p>
+  <div class="demo">
+    <figure><div class="bw"><div class="bar"><i></i><i></i><i></i><span>Lembar Absensi</span></div><img loading="lazy" src="img/sheet-absensi.webp" alt="Lembar Absensi: tanggal, pegawai, status, jam masuk, jam pulang, menit terlambat, menit lembur" width="1280" height="844"></div><figcaption><b>Absensi.</b> Tanggal, status, jam masuk dan pulang, menit terlambat, menit lembur, serta jalur masuknya.</figcaption></figure>
+    <figure><div class="bw"><div class="bar"><i></i><i></i><i></i><span>Lembar Gaji</span></div><img loading="lazy" src="img/sheet-gaji.webp" alt="Lembar Gaji: periode, pegawai, pendapatan, potongan, gaji bersih, hari hadir, alpha" width="1280" height="444"></div><figcaption><b>Gaji.</b> Pendapatan, potongan, dan gaji bersih tiap pegawai per periode.</figcaption>
+      <ul class="ck"><li><b>Spreadsheet milik Anda.</b> Tersimpan di Google Drive Anda, bukan di server kami.</li><li><b>Pasang sekali, 3 menit.</b> Ikuti <a href="panduan.html#sheets">enam langkah bergambar</a>.</li><li><b>Fitur Pro.</b> Versi gratis tetap lengkap untuk menggaji tanpa spreadsheet.</li></ul>
+    </figure>
+  </div>
+</div></section>
 
 <section id="fitur"><div class="wrap">
   <p class="eyebrow">Fitur</p>
@@ -57,7 +90,7 @@
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap split">
+<section><div class="wrap split">
   <div>
     <p class="eyebrow">Hitung gaji</p>
     <h2>Angka gaji keluar sendiri, lengkap dengan asal-usulnya</h2>
@@ -73,7 +106,7 @@
   </div>
 </div></section>
 
-<section id="cara"><div class="wrap">
+<section id="cara" class="alt"><div class="wrap">
   <p class="eyebrow">Cara kerja</p>
   <h2>Karyawan absen dari HP sendiri, tanpa server</h2>
   <p class="sub">HP pemilik adalah satu-satunya tempat data disimpan. HP karyawan hanya mengirim paket absen yang ditandatangani, lalu HP pemilik yang memeriksa dan mencatatnya.</p>
@@ -94,7 +127,7 @@
   </table></div>
 </div></section>
 
-<section class="alt"><div class="wrap split rev">
+<section><div class="wrap split rev">
   <div>
     <p class="eyebrow">Di HP karyawan</p>
     <h2>Satu tombol besar, tidak perlu diajari</h2>
@@ -110,7 +143,7 @@
   </div>
 </div></section>
 
-<section id="video"><div class="wrap">
+<section id="video" class="alt"><div class="wrap">
   <p class="eyebrow">Simulasi</p>
   <h2>Lihat alurnya dari awal sampai slip terbit</h2>
   <p class="sub">Rekaman layar asli dari aplikasi, 18 adegan dalam 3 menit lebih sedikit, dengan narasi.</p>
@@ -118,7 +151,7 @@
   <p style="margin-top:16px;font-size:15px;color:var(--m)">Lebih suka membaca? <a href="media/simulasi-gajiku.pdf">Unduh simulasi versi PDF (21 halaman)</a>.</p>
 </div></section>
 
-<section id="paket" class="alt"><div class="wrap">
+<section id="paket"><div class="wrap">
   <p class="eyebrow">Gratis dan Pro</p>
   <h2>Versi gratis sudah lengkap untuk menggaji</h2>
   <p class="sub">Pro hanya menambah jalur online. Database-nya tetap milik Anda: sebuah spreadsheet di akun Google Anda sendiri.</p>

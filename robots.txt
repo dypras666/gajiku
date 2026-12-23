@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dypras666.github.io/gajiku/sitemap.xml

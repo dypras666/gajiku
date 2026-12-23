@@ -146,3 +146,19 @@ figure.br.nar{max-width:380px}
   .cta .btn{width:100%}
   .nav nav{gap:12px}
 }
+
+/* jendela browser dan demo spreadsheet */
+.bw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3);border:1px solid rgba(15,23,42,.12)}
+.bw .bar{height:34px;background:#EEF2F4;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12.5px;color:#475569;font-weight:600}
+.bw .bar i{width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.bw .bar span{margin-left:8px}
+.bw img{width:100%}
+.hv{position:relative;align-self:center;padding:10px 0 70px}
+.hv .bw{margin-left:40px}
+.hv .ph{position:absolute;left:0;bottom:0;width:150px;border-width:6px;border-radius:22px;max-height:300px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:38px;align-items:start}
+.demo figure{margin:0}
+.demo .bw{box-shadow:0 18px 40px rgba(15,23,42,.14)}
+.demo figcaption{font-size:15px;color:var(--m);font-weight:400;margin-top:12px}
+.demo figcaption b{color:var(--t)}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.hv{padding-bottom:54px;margin-bottom:34px}.hv .bw{margin-left:28px}.hv .ph{width:120px;max-height:240px}}
