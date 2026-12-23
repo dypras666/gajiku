@@ -162,3 +162,5 @@ figure.br.nar{max-width:380px}
 .demo figcaption{font-size:15px;color:var(--m);font-weight:400;margin-top:12px}
 .demo figcaption b{color:var(--t)}
 @media(max-width:900px){.demo{grid-template-columns:1fr}.hv{padding-bottom:54px;margin-bottom:34px}.hv .bw{margin-left:28px}.hv .ph{width:120px;max-height:240px}}
+
+.logo img{border-radius:9px;box-shadow:0 2px 6px rgba(15,23,42,.2)}
