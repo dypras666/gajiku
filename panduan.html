@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan Gajiku - dari pasang sampai slip gaji terbit</title>
+<meta name="description" content="Panduan lengkap Gajiku: menyiapkan pegawai dan shift, absensi, gaji dan slip PDF, mengundang karyawan, serta menyambungkan Google Sheets untuk absen online.">
+<meta name="theme-color" content="#0F766E">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><i>G</i>Gajiku</a>
+  <nav>
+    <a class="hide" href="./#fitur">Fitur</a>
+    <a class="hide" href="./#paket">Gratis dan Pro</a>
+    <a href="panduan.html">Panduan</a>
+    <a class="btn sm" href="./#unduh">Unduh</a>
+  </nav>
+</div></header>
+
+<div class="wrap doc">
+<aside class="toc">
+  <b>Mulai</b>
+  <a href="#pasang">Pasang dan mulai</a>
+  <a href="#master">Jabatan, shift, komponen gaji</a>
+  <a href="#pegawai">Pegawai</a>
+  <a href="#lokasi">Lokasi dan radius</a>
+  <b>Harian</b>
+  <a href="#absensi">Absensi dan jadwal shift</a>
+  <a href="#izin">Izin, sakit, dan cuti</a>
+  <a href="#bon">Bon dan tabungan</a>
+  <b>Gajian</b>
+  <a href="#gaji">Hitung gaji dan slip PDF</a>
+  <b>Karyawan</b>
+  <a href="#undang">Mengundang karyawan</a>
+  <a href="#absen-hp">Absen dari HP karyawan</a>
+  <a href="#terima">Menerima absen</a>
+  <b>Pro</b>
+  <a href="#sheets">Integrasi Google Sheets</a>
+  <a href="#setelah">Setelah tersambung</a>
+  <b>Lainnya</b>
+  <a href="#cadangan">Cadangan dan pemulihan</a>
+  <a href="#kendala">Bila ada kendala</a>
+</aside>
+
+<main>
+<h1>Panduan Gajiku</h1>
+<p style="font-size:18px;color:var(--m)">Dari memasang aplikasi sampai slip gaji terbit dan karyawan absen dari HP-nya sendiri. Tangkapan layar diambil dari aplikasi dan browser sungguhan.</p>
+<p><a class="btn sm ln" href="media/simulasi-gajiku.pdf">Simulasi PDF</a> <a class="btn sm ln" href="media/panduan-google-sheets.pdf">Panduan Google Sheets PDF</a></p>
+
+<h2 id="pasang">Pasang dan mulai</h2>
+<ol>
+  <li>Unduh APK dari <a href="./#unduh">halaman utama</a>, lalu buka filenya. Bila Android bertanya, izinkan memasang dari sumber ini.</li>
+  <li>Buka Gajiku dan pilih <span class="ui">Saya pemilik atau admin</span>.</li>
+  <li>Isi nama usaha. Nama dan alamat ini tampil di kepala slip gaji dan bisa diubah nanti.</li>
+  <li>Untuk mencoba dulu, nyalakan <span class="ui">Isi dengan data contoh</span>, lalu ketuk <span class="ui">Mulai pakai Gajiku</span>.</li>
+</ol>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-mulai.webp" alt="Layar Usaha Anda"></div><figcaption>Isi nama usaha</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-beranda.webp" alt="Beranda"></div><figcaption>Beranda</figcaption></figure>
+</div>
+<p>Aplikasi punya lima tab di bawah: <span class="ui">Beranda</span>, <span class="ui">Absensi</span>, <span class="ui">Gaji</span>, <span class="ui">Pegawai</span>, dan <span class="ui">Lainnya</span>.</p>
+
+<h2 id="master">Jabatan, shift, dan komponen gaji</h2>
+<p>Ketiganya ada di tab <span class="ui">Lainnya</span>, bagian Data Master. Isi ini lebih dulu supaya pegawai tinggal memilih.</p>
+<ul>
+  <li><span class="ui">Jabatan</span>: nama jabatan dan gaji pokoknya, per bulan atau per hari.</li>
+  <li><span class="ui">Shift</span>: jam masuk, jam pulang, dan toleransi terlambat dalam menit.</li>
+  <li><span class="ui">Komponen gaji</span>: tunjangan (misalnya transport per hari hadir, uang makan) dan potongan (misalnya BPJS) yang berlaku untuk semua pegawai.</li>
+</ul>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-jabatan.webp" alt="Daftar jabatan"></div><figcaption>Jabatan</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-shift.webp" alt="Daftar shift"></div><figcaption>Shift</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-komponen.webp" alt="Komponen gaji"></div><figcaption>Komponen gaji</figcaption></figure>
+</div>
+
+<h2 id="pegawai">Pegawai</h2>
+<p>Buka tab <span class="ui">Pegawai</span> dan ketuk <span class="ui">+ Pegawai</span>. Pilih jabatan dan shift bawaannya. Di halaman tiap pegawai Anda bisa mengatur tunjangan dan potongan tetap khusus orang itu, melihat bon dan tabungannya, serta membuka undangan aplikasinya.</p>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-pegawai.webp" alt="Daftar pegawai"></div><figcaption>Daftar pegawai</figcaption></figure>
+</div>
+
+<h2 id="lokasi">Lokasi dan radius</h2>
+<p>Buka <span class="ui">Lainnya &gt; Lokasi dan radius</span>.</p>
+<ul>
+  <li>Nyalakan <span class="ui">Wajib absen di dalam radius</span> bila karyawan harus berada di tempat kerja saat absen. Matikan bila absen boleh dari mana saja.</li>
+  <li>Ketuk <span class="ui">+ Lokasi</span>, lalu <span class="ui">Pakai lokasi HP ini sekarang</span> saat Anda berada di toko, dan atur radiusnya dengan penggeser.</li>
+  <li>Perubahan di sini sampai ke HP karyawan saat sinkron berikutnya atau saat mereka memindai undangan lagi.</li>
+</ul>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-lokasi.webp" alt="Pengaturan lokasi dan radius"></div><figcaption>Radius aktif, satu lokasi</figcaption></figure>
+</div>
+<p class="tip">GPS HP biasa meleset 10 sampai 30 meter di dalam bangunan. Radius di bawah 50 meter sering menolak absen yang sah.</p>
+
+<h2 id="absensi">Absensi dan jadwal shift</h2>
+<p>Tab <span class="ui">Absensi</span> menampilkan semua pegawai untuk tanggal yang dipilih. Ketuk seorang pegawai untuk mencatat <span class="ui">Hadir</span>, <span class="ui">Izin</span>, <span class="ui">Sakit</span>, <span class="ui">Cuti</span>, atau <span class="ui">Alpha</span>, beserta jam masuk dan pulangnya. Terlambat dan lembur dihitung dari jam shift.</p>
+<p>Untuk mengganti shift pada hari tertentu, buka <span class="ui">Lainnya &gt; Jadwal shift</span> dan ketuk kotak pada hari itu.</p>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-absensi.webp" alt="Tab Absensi"></div><figcaption>Absensi per tanggal</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-catat.webp" alt="Mencatat absen seorang pegawai"></div><figcaption>Catat absen</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-jadwal.webp" alt="Jadwal shift mingguan"></div><figcaption>Jadwal shift</figcaption></figure>
+</div>
+
+<h2 id="izin">Izin, sakit, dan cuti</h2>
+<p>Pengajuan dari karyawan muncul di <span class="ui">Lainnya &gt; Izin, sakit, dan cuti</span> dan di Beranda. Ketuk <span class="ui">Setujui</span> atau <span class="ui">Tolak</span>. Pengajuan yang disetujui langsung mengisi absensi pada tanggalnya.</p>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-izin.webp" alt="Pengajuan menunggu keputusan"></div><figcaption>Menunggu keputusan</figcaption></figure>
+</div>
+
+<h2 id="bon">Bon dan tabungan</h2>
+<ul>
+  <li><span class="ui">Lainnya &gt; Bon</span>: ketuk <span class="ui">+ Bon baru</span>, isi jumlah dan cicilan per periode gaji. Cicilan dipotong otomatis tiap gajian sampai lunas. Kosongkan cicilan bila dibayar manual, dan pakai <span class="ui">Bayar tunai</span> saat karyawan melunasi langsung.</li>
+  <li><span class="ui">Lainnya &gt; Tabungan</span>: tentukan potongan tabungan per periode, dan catat penarikan saat karyawan mengambilnya.</li>
+</ul>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-bon.webp" alt="Bon seorang pegawai"></div><figcaption>Bon berjalan</figcaption></figure>
+</div>
+
+<h2 id="gaji">Hitung gaji dan slip PDF</h2>
+<ol>
+  <li>Buka tab <span class="ui">Gaji</span> dan pilih bulannya. Tiap pegawai tampil dengan gaji bersih sementara berstatus Draf.</li>
+  <li>Ketuk seorang pegawai untuk melihat rinciannya: gaji pokok, tunjangan, lembur, potongan alpha dan terlambat, cicilan bon, tabungan. Di sini juga bisa menambah bonus atau potongan sekali.</li>
+  <li>Bila sudah benar, ketuk <span class="ui">Terbitkan slip</span>. Bon dan tabungan baru terpotong saat slip terbit.</li>
+  <li>Ketuk <span class="ui">Lihat dan kirim PDF</span> untuk membagikannya lewat WhatsApp, email, atau mencetaknya.</li>
+</ol>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-gaji.webp" alt="Daftar gaji bulan ini"></div><figcaption>Gaji bulan ini</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-rincian.webp" alt="Rincian gaji"></div><figcaption>Rincian</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-slip.webp" alt="Slip PDF"></div><figcaption>Slip PDF</figcaption></figure>
+</div>
+<p><a href="media/slip-contoh.pdf">Lihat contoh slip gaji PDF</a>.</p>
+
+<h2 id="undang">Mengundang karyawan</h2>
+<ol>
+  <li>Di HP pemilik buka tab <span class="ui">Pegawai</span>, pilih orangnya, lalu ketuk <span class="ui">Lihat undangan aplikasi</span>.</li>
+  <li>Layar menampilkan QR undangan dan PIN. Bila karyawan tidak di tempat, ketuk <span class="ui">Kirim kode undangan</span> untuk mengirim teksnya lewat chat, dan beri tahu PIN-nya lewat jalur lain.</li>
+  <li>Di HP karyawan: pasang Gajiku, pilih <span class="ui">Saya karyawan</span>, ketuk <span class="ui">Pindai QR undangan</span> atau tempel kodenya, lalu masukkan PIN.</li>
+</ol>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-undang.webp" alt="QR undangan karyawan"></div><figcaption>Undangan di HP pemilik</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-gabung.webp" alt="Gabung sebagai karyawan"></div><figcaption>Gabung di HP karyawan</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-pin.webp" alt="Masukkan PIN"></div><figcaption>Masukkan PIN</figcaption></figure>
+</div>
+<p class="tip">HP karyawan hilang atau karyawan keluar? Ganti PIN-nya di data pegawai. Undangan lama langsung tidak berlaku.</p>
+
+<h2 id="absen-hp">Absen dari HP karyawan</h2>
+<p>Karyawan mengetuk <span class="ui">Absen masuk</span>, lalu <span class="ui">Absen pulang</span> saat selesai. Bila radius diwajibkan, tombol hanya menerima absen di dalam radius. Tanpa internet pun absen tetap tercatat dan menunggu di antrean.</p>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-absen.webp" alt="Tombol Absen masuk"></div><figcaption>Absen masuk</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-tercatat.webp" alt="Absen tercatat"></div><figcaption>Tercatat, menunggu dikirim</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-riwayat.webp" alt="Riwayat absen karyawan"></div><figcaption>Riwayat dan statusnya</figcaption></figure>
+</div>
+<p>Dari tab lain di HP karyawan, ia bisa mengajukan izin, sakit, atau cuti, dan membuka slip gaji yang sudah Anda terbitkan.</p>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-ajukan.webp" alt="Ajukan izin"></div><figcaption>Ajukan izin</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-slipkaryawan.webp" alt="Slip di HP karyawan"></div><figcaption>Slip gaji</figcaption></figure>
+</div>
+
+<h2 id="terima">Menerima absen</h2>
+<p>Antrean di HP karyawan masuk ke HP pemilik lewat salah satu jalur berikut. Di HP pemilik semuanya ada di <span class="ui">Lainnya &gt; Terima absen</span>.</p>
+<div class="tw"><table>
+  <thead><tr><th>Jalur</th><th>Di HP karyawan</th><th>Di HP pemilik</th></tr></thead>
+  <tbody>
+    <tr><td><b>Pindai QR</b></td><td>Ketuk <span class="ui">Tunjukkan QR ke admin</span></td><td>Ketuk <span class="ui">Buka pemindai</span> dan pindai QR-nya</td></tr>
+    <tr><td><b>WiFi kantor</b></td><td>Tersambung ke WiFi yang sama; antrean terkirim sendiri</td><td>Nyalakan <span class="ui">WiFi kantor</span></td></tr>
+    <tr><td><b>Paket kiriman</b></td><td>Ketuk <span class="ui">Kirim</span> atau <span class="ui">Bagikan</span>, kirim lewat chat</td><td>Salin teksnya lalu ketuk <span class="ui">Tempel</span>, atau <span class="ui">Buka file</span></td></tr>
+    <tr><td><b>Online</b> (Pro)</td><td>Terkirim sendiri saat ada internet</td><td>Sinkron saat aplikasi dibuka, atau ketuk <span class="ui">Sinkronkan sekarang</span></td></tr>
+  </tbody>
+</table></div>
+<div class="shots">
+  <figure><div class="ph"><img loading="lazy" src="img/app-qr.webp" alt="QR antrean di HP karyawan"></div><figcaption>QR di HP karyawan</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-terima.webp" alt="Layar Terima absen"></div><figcaption>Terima absen</figcaption></figure>
+  <figure><div class="ph"><img loading="lazy" src="img/app-diterima.webp" alt="Paket diterima"></div><figcaption>Paket diterima</figcaption></figure>
+</div>
+<p>HP pemilik memeriksa tanda tangan tiap paket. Paket yang sama tidak tercatat dua kali, jadi aman dikirim ulang.</p>
+
+<h2 id="sheets">Integrasi Google Sheets (Pro)</h2>
+<p>Dengan Pro, absen karyawan terkirim online lewat spreadsheet di akun Google Anda sendiri. Dilakukan sekali, sekitar 3 menit, paling mudah lewat komputer. Nama menu Google di bawah ini mengikuti tampilan bahasa Indonesia, dengan nama bahasa Inggris di dalam kurung.</p>
+
+<div class="step"><span>1</span><div>
+  <h3>Buat spreadsheet baru</h3>
+  <p>Buka <span class="ui">sheets.new</span> di browser dengan akun Google Anda. Beri nama, misalnya "Gajiku".</p>
+  <figure class="br"><img loading="lazy" src="img/gs-1-spreadsheet.webp" alt="Spreadsheet baru bernama Gajiku"><figcaption>Spreadsheet baru yang sudah diberi nama</figcaption></figure>
+</div></div>
+
+<div class="step"><span>2</span><div>
+  <h3>Buka Apps Script</h3>
+  <p>Pilih menu <span class="ui">Ekstensi &gt; Apps Script</span> (Extensions &gt; Apps Script). Hapus semua isi editor yang muncul.</p>
+  <figure class="br"><img loading="lazy" src="img/gs-2-menu-ekstensi.webp" alt="Menu Ekstensi lalu Apps Script"><figcaption>Menu Ekstensi &gt; Apps Script</figcaption></figure>
+</div></div>
+
+<div class="step"><span>3</span><div>
+  <h3>Tempel kode skrip</h3>
+  <p>Di aplikasi Gajiku buka <span class="ui">Lainnya &gt; Gajiku Pro &gt; Aktifkan Pro</span>, lalu ketuk <span class="ui">Salin kode skrip</span>. Kirim teksnya ke komputer, tempel ke editor, lalu simpan. Kodenya juga bisa <a href="media/Code.gs.txt">dibuka dari sini</a>.</p>
+  <figure class="br"><img loading="lazy" src="img/gs-3-editor-kosong.webp" alt="Editor Apps Script kosong"><figcaption>Editor saat pertama dibuka; hapus isinya</figcaption></figure>
+  <figure class="br"><img loading="lazy" src="img/gs-3-kode-ditempel.webp" alt="Kode Gajiku sudah ditempel"><figcaption>Setelah kode ditempel dan tersimpan ke Drive</figcaption></figure>
+</div></div>
+
+<div class="step"><span>4</span><div>
+  <h3>Pasang sebagai aplikasi web</h3>
+  <p>Klik <span class="ui">Terapkan &gt; Deployment baru</span> (Deploy &gt; New deployment), klik ikon roda gigi dan pilih <span class="ui">Aplikasi web</span> (Web app), lalu isi:</p>
+  <ul>
+    <li>Jalankan sebagai: <span class="ui">Saya</span> (Execute as: Me)</li>
+    <li>Yang memiliki akses: <span class="ui">Siapa saja</span> (Who has access: Anyone)</li>
+  </ul>
+  <p>Lalu klik <span class="ui">Terapkan</span> (Deploy).</p>
+  <figure class="br"><img loading="lazy" src="img/gs-4-menu-terapkan.webp" alt="Menu Terapkan"><figcaption>a. Terapkan &gt; Deployment baru</figcaption></figure>
+  <figure class="br"><img loading="lazy" src="img/gs-4-pilih-jenis.webp" alt="Pilih jenis deployment"><figcaption>b. Ikon roda gigi &gt; Aplikasi web</figcaption></figure>
+  <figure class="br"><img loading="lazy" src="img/gs-4-pilih-akses.webp" alt="Pilihan akses"><figcaption>c. Tiga pilihan akses</figcaption></figure>
+  <figure class="br"><img loading="lazy" src="img/gs-4-siapa-saja.webp" alt="Konfigurasi akhir"><figcaption>d. Jalankan sebagai Saya, akses Siapa saja</figcaption></figure>
+  <p class="tip">"Siapa saja" diperlukan supaya HP karyawan bisa menghubungi skrip tanpa login Google. Skrip tetap menolak kiriman yang kuncinya tidak cocok.</p>
+</div></div>
+
+<div class="step"><span>5</span><div>
+  <h3>Izinkan skripnya</h3>
+  <p>Klik <span class="ui">Izinkan akses</span>. Google menampilkan peringatan bahwa aplikasi belum diverifikasi, karena skrip ini buatan Anda sendiri. Klik tautan <span class="ui">Go to ... (unsafe)</span>, lalu <span class="ui">Allow</span> di layar berikutnya. Bila yang tampil tombol <span class="ui">Advanced</span> (Lanjutan), klik itu dulu.</p>
+  <figure class="br"><img loading="lazy" src="img/gs-5-izinkan-akses.webp" alt="Tombol Izinkan akses"><figcaption>a. Setelah Terapkan, klik Izinkan akses</figcaption></figure>
+  <figure class="br nar"><img loading="lazy" src="img/gs-5-peringatan.webp" alt="Peringatan Google hasn't verified this app"><figcaption>b. Peringatan Google; pengembang yang disebut adalah akun Anda sendiri</figcaption></figure>
+</div></div>
+
+<div class="step"><span>6</span><div>
+  <h3>Sambungkan dari aplikasi</h3>
+  <p>Salin <span class="ui">URL aplikasi web</span> yang berakhiran <code>/exec</code>, tempel di kolom <span class="ui">Alamat web app</span> di Gajiku, lalu ketuk <span class="ui">Sambungkan</span>. Bila berhasil, layar berubah menjadi "Tersambung".</p>
+  <figure class="br"><img loading="lazy" src="img/gs-6-hasil-deployment.webp" alt="Deployment selesai dengan URL aplikasi web"><figcaption>a. Deployment selesai; klik Salin di bawah URL (alamat ditutup sebagian)</figcaption></figure>
+  <div class="shots">
+    <figure><div class="ph"><img loading="lazy" src="img/gs-6-tempel-alamat.webp" alt="Tempel alamat web app"></div><figcaption>b. Tempel alamat</figcaption></figure>
+    <figure><div class="ph"><img loading="lazy" src="img/gs-6-tersambung.webp" alt="Tersambung"></div><figcaption>c. Tersambung</figcaption></figure>
+  </div>
+</div></div>
+
+<h2 id="setelah">Setelah tersambung</h2>
+<ul>
+  <li><b>Undang ulang karyawan lama.</b> Karyawan yang diundang sebelum Sheets tersambung perlu memindai undangan lagi supaya aplikasinya tahu alamat online ini.</li>
+  <li><b>Simpan alamat dan kunci pemulihan.</b> Ketuk <span class="ui">Salin alamat dan kunci</span> dan simpan di tempat aman. Keduanya dibutuhkan untuk memulihkan data ke HP baru.</li>
+  <li><b>Jangan ubah lembar dengan tangan.</b> Skrip membuat sendiri lembar <code>inbox</code>, <code>hasil</code>, <code>pegawai</code>, <code>slip</code>, dan <code>cadangan</code>. Lembar laporan <code>Absensi</code> dan <code>Gaji</code> muncul setelah laporan diunggah, dan hanya dua itu yang aman diutak-atik.</li>
+  <li><b>Kode skrip diperbarui?</b> Tempel kode baru, lalu <span class="ui">Terapkan &gt; Kelola deployment &gt; Edit &gt; Versi baru &gt; Terapkan</span>. Alamat <code>/exec</code> tetap sama.</li>
+</ul>
+<figure class="br"><img loading="lazy" src="img/gs-7-lembar-dibuat.webp" alt="Lembar yang dibuat skrip"><figcaption>Lembar yang dibuat skrip setelah tersambung</figcaption></figure>
+<p class="note">Apps Script gratis punya kuota harian; angka terbarunya ada di halaman "Quotas for Google Services" pada dokumentasi Google. Satu absen hanya satu panggilan singkat. Bila kuota habis atau Google sedang bermasalah, absen tetap aman di antrean HP karyawan dan terkirim nanti.</p>
+
+<h2 id="cadangan">Cadangan dan pemulihan</h2>
+<ul>
+  <li>Buka <span class="ui">Lainnya &gt; Cadangan dan pemulihan</span> untuk membuat file cadangan, dan bila memakai Pro, mengunggah cadangan serta laporan ke spreadsheet.</li>
+  <li>Di HP baru: pasang Gajiku, di layar awal pilih <span class="ui">Pulihkan dari cadangan</span>, lalu pilih file cadangan atau isi alamat web app dan kunci pemulihan.</li>
+  <li>Yang dipulihkan adalah cadangan terakhir yang pernah dibuat, jadi cadangkan secara rutin, terutama setelah gajian.</li>
+</ul>
+
+<h2 id="kendala">Bila ada kendala</h2>
+<div class="tw"><table>
+  <thead><tr><th>Gejala</th><th>Yang diperiksa</th></tr></thead>
+  <tbody>
+    <tr><td>"Tidak ada koneksi" saat menyambungkan</td><td>Internet HP, lalu alamatnya: harus berakhiran <code>/exec</code>, bukan <code>/dev</code>, dan disalin utuh.</td></tr>
+    <tr><td>Gagal tersambung padahal alamat benar</td><td>Di langkah 4, "Yang memiliki akses" harus <span class="ui">Siapa saja</span>.</td></tr>
+    <tr><td>"Skrip ini sudah dipakai HP pemilik lain."</td><td>Spreadsheet itu pernah disambungkan dari HP lain. Pulihkan dengan kunci pemulihan, atau buat spreadsheet baru.</td></tr>
+    <tr><td>"Akses ditolak. Kunci atau undangan tidak cocok."</td><td>Di HP karyawan: minta undangan baru dari admin dan pindai ulang. PIN yang diganti membuat undangan lama tidak berlaku.</td></tr>
+    <tr><td>Absen karyawan tidak masuk</td><td>Buka Gajiku di HP pemilik supaya sinkron berjalan. Pastikan karyawan diundang setelah Sheets tersambung.</td></tr>
+    <tr><td>Absen ditolak karena di luar radius</td><td>Perbesar radius di <span class="ui">Lokasi dan radius</span>, atau ambil ulang titik lokasi saat berada di toko.</td></tr>
+    <tr><td>Slip tidak muncul di HP karyawan</td><td>Slip harus sudah diterbitkan dan HP pemilik sudah sinkron setelahnya.</td></tr>
+  </tbody>
+</table></div>
+</main>
+</div>
+
+<footer><div class="wrap">
+  <span>Gajiku · penggajian sederhana untuk usaha kecil</span>
+  <span><a href="./">Halaman utama</a> · <a href="./#unduh">Unduh</a></span>
+</div></footer>
+</body>
+</html>

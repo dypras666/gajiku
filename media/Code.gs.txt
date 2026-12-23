@@ -1,0 +1,290 @@
+/**
+ * Gajiku - kotak surat absen di Google Sheets.
+ *
+ * Skrip ini berjalan atas nama pemilik spreadsheet. Karyawan tidak pernah
+ * membuka spreadsheet-nya: aplikasi mereka hanya mengirim paket absen ke
+ * alamat web app ini, dan skrip memeriksa token tiap karyawan sebelum
+ * menyimpannya. HP pemilik lalu mengambil paket itu dan memprosesnya.
+ *
+ * Cara pasang: lihat PANDUAN_SHEETS.md.
+ */
+
+var KOLOM = {
+  inbox: ['id', 'emp', 'b', 's', 'sent', 'srv'],
+  hasil: ['id', 'emp', 'st', 'note', 'at'],
+  pegawai: ['id', 'nama', 'token', 'cfg'],
+  slip: ['id', 'emp', 'periode', 'data'],
+  cadangan: ['bagian', 'data']
+};
+var MAKS_TARIK = 200;
+var UMUR_HASIL_MS = 60 * 24 * 3600 * 1000;
+
+function doGet() {
+  return keluar_({ ok: true, app: 'gajiku', v: 1 });
+}
+
+function doPost(e) {
+  var req;
+  try {
+    req = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return keluar_({ ok: false, err: 'bad_json' });
+  }
+  var kunci = LockService.getScriptLock();
+  try {
+    kunci.waitLock(20000);
+  } catch (err) {
+    return keluar_({ ok: false, err: 'busy' });
+  }
+  try {
+    return keluar_(tangani_(req));
+  } catch (err) {
+    return keluar_({ ok: false, err: String((err && err.message) || err) });
+  } finally {
+    kunci.releaseLock();
+  }
+}
+
+function keluar_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function tangani_(req) {
+  var now = Date.now();
+  switch (req.a) {
+    case 'claim':
+      return klaim_(req);
+    case 'sub':
+      return kirim_(req, now);
+    case 'emp_get':
+      return ambilKaryawan_(req, now);
+  }
+  // Semua aksi di bawah ini hanya untuk HP pemilik.
+  if (!admin_(req)) return { ok: false, err: 'auth' };
+  switch (req.a) {
+    case 'cfg_put':
+      return simpanPegawai_(req);
+    case 'pull':
+      return { ok: true, now: now, items: tarik_() };
+    case 'ack':
+      return terima_(req, now);
+    case 'slip_put':
+      return simpanSlip_(req);
+    case 'mirror':
+      return cermin_(req);
+    case 'backup_put':
+      return simpanCadangan_(req);
+    case 'backup_get':
+      return ambilCadangan_(req);
+  }
+  return { ok: false, err: 'unknown_action' };
+}
+
+// ------------------------------------------------------------------ pembantu
+
+function lembar_(nama) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(nama);
+  if (!sh) {
+    sh = ss.insertSheet(nama);
+    var kepala = KOLOM[nama];
+    // Format teks polos supaya Sheets tidak mengubah angka atau tanggal.
+    sh.getRange(1, 1, sh.getMaxRows(), kepala.length).setNumberFormat('@');
+    sh.getRange(1, 1, 1, kepala.length).setValues([kepala]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function baris_(sh) {
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues();
+}
+
+/** Menambah baris kosong bila lembar tidak cukup panjang. */
+function muat_(sh, barisAkhir) {
+  var maks = sh.getMaxRows();
+  if (barisAkhir > maks) sh.insertRowsAfter(maks, barisAkhir - maks);
+}
+
+function ganti_(sh, rows, lebar) {
+  var n = sh.getLastRow();
+  if (n >= 2) sh.getRange(2, 1, n - 1, sh.getLastColumn()).clearContent();
+  if (!rows.length) return;
+  muat_(sh, rows.length + 1);
+  sh.getRange(2, 1, rows.length, lebar).setValues(rows);
+}
+
+function tambah_(sh, rows, lebar) {
+  if (!rows.length) return;
+  var mulai = sh.getLastRow() + 1;
+  muat_(sh, mulai + rows.length - 1);
+  sh.getRange(mulai, 1, rows.length, lebar).setValues(rows);
+}
+
+function admin_(req) {
+  var t = PropertiesService.getScriptProperties().getProperty('admin');
+  return !!t && !!req.admin && t === String(req.admin);
+}
+
+function pegawai_(req) {
+  if (!req.emp || !req.token) return null;
+  var rows = baris_(lembar_('pegawai'));
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(req.emp)) {
+      return String(rows[i][2]) === String(req.token) ? rows[i] : null;
+    }
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------- aksi
+
+/** HP pemilik pertama yang tersambung menjadi pemegang kunci admin. */
+function klaim_(req) {
+  if (!req.admin || String(req.admin).length < 16) return { ok: false, err: 'auth' };
+  var props = PropertiesService.getScriptProperties();
+  var t = props.getProperty('admin');
+  if (!t) {
+    props.setProperty('admin', String(req.admin));
+    for (var nama in KOLOM) lembar_(nama);
+    return { ok: true, baru: true };
+  }
+  return t === String(req.admin) ? { ok: true, baru: false } : { ok: false, err: 'claimed' };
+}
+
+function simpanPegawai_(req) {
+  var rows = (req.emps || []).map(function (e) {
+    return [String(e.id), String(e.name || ''), String(e.token), JSON.stringify(e.cfg || {})];
+  });
+  ganti_(lembar_('pegawai'), rows, 4);
+  return { ok: true, n: rows.length };
+}
+
+/** Karyawan menaruh paket absen. Paket yang sudah pernah masuk dilewati. */
+function kirim_(req, now) {
+  if (!pegawai_(req)) return { ok: false, err: 'auth' };
+  var items = req.items || [];
+  if (items.length > 100) return { ok: false, err: 'too_many' };
+  var sudah = {};
+  var sh = lembar_('inbox');
+  baris_(sh).forEach(function (r) { sudah[String(r[0])] = true; });
+  baris_(lembar_('hasil')).forEach(function (r) { sudah[String(r[0])] = true; });
+  var baru = [], got = [];
+  items.forEach(function (it) {
+    var id = String(it.id || '');
+    if (!id || String(it.b || '').length > 4000) return;
+    got.push(id);
+    if (sudah[id]) return;
+    sudah[id] = true;
+    baru.push([id, String(req.emp), String(it.b), String(it.s), String(req.sent || now), String(now)]);
+  });
+  tambah_(sh, baru, 6);
+  return { ok: true, now: now, got: got };
+}
+
+function ambilKaryawan_(req, now) {
+  var p = pegawai_(req);
+  if (!p) return { ok: false, err: 'auth' };
+  var emp = String(req.emp);
+  var res = [];
+  baris_(lembar_('hasil')).forEach(function (r) {
+    if (String(r[1]) === emp) res.push({ id: String(r[0]), st: String(r[2]), note: String(r[3]) });
+  });
+  var slips = [];
+  baris_(lembar_('slip')).forEach(function (r) {
+    if (String(r[1]) === emp) slips.push(String(r[3]));
+  });
+  var cfg = {};
+  try { cfg = JSON.parse(String(p[3]) || '{}'); } catch (err) {}
+  return { ok: true, now: now, cfg: cfg, res: res, slips: slips };
+}
+
+function tarik_() {
+  var rows = baris_(lembar_('inbox'));
+  return rows.slice(0, MAKS_TARIK).map(function (r) {
+    return {
+      id: String(r[0]), emp: String(r[1]), b: String(r[2]), s: String(r[3]),
+      sent: Number(r[4]), srv: Number(r[5])
+    };
+  });
+}
+
+/** Pemilik mengonfirmasi paket yang sudah diproses dan mengirim hasilnya. */
+function terima_(req, now) {
+  var ids = {};
+  (req.ids || []).forEach(function (id) { ids[String(id)] = true; });
+  if (req.ids && req.ids.length) {
+    var inbox = lembar_('inbox');
+    var sisa = baris_(inbox).filter(function (r) { return !ids[String(r[0])]; })
+      .map(function (r) { return r.map(String); });
+    ganti_(inbox, sisa, 6);
+  }
+  var res = req.res || [];
+  if (res.length) {
+    var sh = lembar_('hasil');
+    var peta = {};
+    res.forEach(function (r) { peta[String(r.id)] = r; });
+    var rows = baris_(sh).filter(function (r) {
+      return !peta[String(r[0])] && now - Number(r[4]) < UMUR_HASIL_MS;
+    }).map(function (r) { return r.map(String); });
+    res.forEach(function (r) {
+      rows.push([String(r.id), String(r.emp), String(r.st), String(r.note || ''), String(now)]);
+    });
+    ganti_(sh, rows, 5);
+  }
+  return { ok: true };
+}
+
+function simpanSlip_(req) {
+  var sh = lembar_('slip');
+  var buang = {};
+  (req.del || []).forEach(function (id) { buang[String(id)] = true; });
+  (req.slips || []).forEach(function (s) { buang[String(s.id)] = true; });
+  var rows = baris_(sh).filter(function (r) { return !buang[String(r[0])]; })
+    .map(function (r) { return r.map(String); });
+  (req.slips || []).forEach(function (s) {
+    rows.push([String(s.id), String(s.emp), String(s.periode || ''), String(s.data)]);
+  });
+  ganti_(sh, rows, 4);
+  return { ok: true };
+}
+
+/** Menulis laporan yang bisa dibaca pemilik (misalnya Absensi, Gaji). */
+function cermin_(req) {
+  var nama = String(req.name || '');
+  if (!nama || KOLOM[nama]) return { ok: false, err: 'bad_name' };
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(nama) || ss.insertSheet(nama);
+  sh.clearContents();
+  var rows = req.rows || [];
+  if (rows.length) {
+    muat_(sh, rows.length);
+    sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+    sh.setFrozenRows(1);
+  }
+  return { ok: true, n: rows.length };
+}
+
+function simpanCadangan_(req) {
+  var sh = lembar_('cadangan');
+  if (Number(req.part) === 0) ganti_(sh, [], 2);
+  tambah_(sh, [[String(req.part), String(req.data)]], 2);
+  PropertiesService.getScriptProperties().setProperty('cadangan', JSON.stringify({ total: req.total, at: Date.now() }));
+  return { ok: true };
+}
+
+function ambilCadangan_(req) {
+  var info = PropertiesService.getScriptProperties().getProperty('cadangan');
+  if (!info) return { ok: false, err: 'no_backup' };
+  var rows = baris_(lembar_('cadangan'));
+  var part = Number(req.part || 0);
+  for (var i = 0; i < rows.length; i++) {
+    if (Number(rows[i][0]) === part) {
+      var meta = JSON.parse(info);
+      return { ok: true, data: String(rows[i][1]), total: meta.total, at: meta.at };
+    }
+  }
+  return { ok: false, err: 'no_part' };
+}
