@@ -19,5 +19,5 @@
     else if (/\.pdf$/.test(h)) kirim('ViewContent', 'buka_pdf', { content_name: h.split('/').pop() });
     else if (/wa\.me|whatsapp/.test(h)) kirim('Contact', 'kontak_wa');
   });
-  var v = document.querySelector('video'); if (v) v.addEventListener('play', function () { kirim('ViewContent', 'putar_video', { content_name: 'simulasi' }); }, { once: true });
+  var v = document.querySelector('video'); if (v) v.addEventListener('play', function () { kirim('ViewContent', 'putar_video', { content_name: v.dataset.nama || 'simulasi' }); }, { once: true });
 })();

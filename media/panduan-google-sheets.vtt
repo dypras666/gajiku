@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00.450 --> 00:00.762
+Halo!
+
+00:00.762 --> 00:06.379
+Di video ini kita sambungkan aplikasi Gajiku ke Google Sheets, dari awal sampai berhasil.
+
+00:06.379 --> 00:12.683
+Absen karyawan bisa masuk secara online, dan laporannya tersimpan di spreadsheet milik Anda sendiri.
+
+00:13.783 --> 00:20.580
+Yang perlu disiapkan hanya tiga: HP pemilik yang sudah terpasang Gajiku, sebuah komputer, dan akun Google.
+
+00:20.580 --> 00:23.016
+Pengaturannya cukup dilakukan sekali.
+
+00:24.116 --> 00:25.452
+Kita mulai dari HP.
+
+00:25.452 --> 00:30.305
+Buka Gajiku, masuk ke menu Lainnya, lalu gulir ke bagian Pengaturan.
+
+00:30.305 --> 00:32.697
+Ketuk Online lewat Google Sheets.
+
+00:32.697 --> 00:37.550
+Kalau fitur Pro belum aktif, aktifkan dulu dari halaman yang muncul.
+
+00:38.650 --> 00:41.716
+Di halaman ini, semua langkahnya sudah tertulis.
+
+00:41.716 --> 00:49.383
+Ketuk tombol Salin kode skrip, lalu kirim kodenya ke komputer Anda, misalnya lewat WhatsApp atau email ke diri sendiri.
+
+00:50.483 --> 00:52.382
+Sekarang pindah ke komputer.
+
+00:52.382 --> 00:57.332
+Buka browser, ketik sheets titik new, dan masuk dengan akun Google Anda.
+
+00:57.332 --> 01:00.316
+Beri nama spreadsheet-nya, misalnya Gajiku.
+
+01:01.416 --> 01:05.860
+Di spreadsheet itu, klik menu Ekstensi, lalu pilih Apps Script.
+
+01:05.860 --> 01:07.483
+Tab baru akan terbuka.
+
+01:08.583 --> 01:10.471
+Ini tempat menaruh kodenya.
+
+01:10.471 --> 01:14.316
+Hapus dulu semua isi yang ada di editor sampai kosong.
+
+01:15.416 --> 01:20.916
+Tempel kode skrip dari Gajiku tadi, lalu simpan dengan menekan Control S.
+
+01:22.016 --> 01:27.283
+Berikutnya, klik tombol Terapkan di kanan atas, lalu pilih Deployment baru.
+
+01:28.383 --> 01:34.083
+Klik ikon roda gigi di sebelah tulisan Pilih jenis, kemudian pilih Aplikasi web.
+
+01:35.183 --> 01:36.882
+Perhatikan dua isian ini.
+
+01:36.882 --> 01:38.920
+Jalankan sebagai, pilih Saya.
+
+01:38.920 --> 01:41.570
+Yang memiliki akses, pilih Siapa saja.
+
+01:41.570 --> 01:45.987
+Isian kedua ini penting, supaya HP karyawan bisa mengirim absen.
+
+01:45.987 --> 01:51.083
+Spreadsheet Anda sendiri tetap tertutup, dan tidak dibagikan ke siapa pun.
+
+01:52.183 --> 01:53.220
+Klik Terapkan.
+
+01:53.220 --> 01:59.149
+Google akan meminta izin, jadi klik Izinkan akses, lalu pilih akun Google Anda.
+
+02:00.249 --> 02:05.046
+Google bisa menampilkan peringatan bahwa aplikasi ini belum diverifikasi.
+
+02:05.046 --> 02:09.054
+Itu muncul karena skripnya Anda pasang sendiri di akun Anda.
+
+02:09.054 --> 02:13.522
+Klik Lanjutan, klik tautan untuk membuka proyek, lalu klik Izinkan.
+
+02:13.522 --> 02:18.516
+Lakukan ini hanya untuk kode yang Anda salin langsung dari aplikasi Gajiku.
+
+02:19.616 --> 02:22.804
+Selesai diterapkan, muncul alamat aplikasi web.
+
+02:22.804 --> 02:26.533
+Klik Salin di bawah alamat itu, lalu kirim ke HP Anda.
+
+02:26.533 --> 02:29.450
+Pastikan ujung alamatnya bertuliskan exec.
+
+02:30.549 --> 02:32.401
+Kembali ke Gajiku di HP.
+
+02:32.401 --> 02:38.650
+Gulir ke bawah, tempel alamatnya di kolom Alamat web app, lalu ketuk Sambungkan.
+
+02:39.749 --> 02:41.150
+Tunggu beberapa detik.
+
+02:41.150 --> 02:44.396
+Kalau muncul tulisan Tersambung, berarti berhasil.
+
+02:44.396 --> 02:49.616
+Tombol Sinkronkan sekarang bisa dipakai kapan saja untuk mengambil absen terbaru.
+
+02:50.716 --> 02:52.716
+Jangan lewatkan yang satu ini.
+
+02:52.716 --> 02:56.916
+Ketuk Salin alamat dan kunci, lalu simpan di tempat yang aman.
+
+02:56.916 --> 03:01.116
+Keduanya dibutuhkan untuk memulihkan data kalau Anda ganti HP.
+
+03:02.216 --> 03:08.883
+Untuk mengirim laporan, buka menu Cadangan dan pemulihan, lalu ketuk Unggah laporan dan cadangan.
+
+03:09.983 --> 03:12.295
+Hasilnya bisa dilihat di spreadsheet.
+
+03:12.295 --> 03:16.858
+Lembar Absensi dan lembar Gaji berisi laporan yang bisa langsung dibaca.
+
+03:16.858 --> 03:20.483
+Lembar lainnya dipakai oleh aplikasi, jadi jangan diubah.
+
+03:21.583 --> 03:28.186
+Terakhir, karyawan yang diundang sebelum Google Sheets tersambung perlu memindai kode undangan sekali lagi.
+
+03:28.186 --> 03:30.593
+Setelah itu, absennya terkirim online.
+
+03:30.593 --> 03:35.283
+Kalau sedang tidak ada internet, absen tetap aman di HP dan terkirim nanti.
+
+03:36.383 --> 03:39.788
+Sekarang Gajiku sudah tersambung ke Google Sheets Anda.
+
+03:39.788 --> 03:42.821
+Unduh Gajiku di Play Store, dan selamat mencoba.
+
+03:42.821 --> 03:44.616
+Terima kasih sudah menonton!
